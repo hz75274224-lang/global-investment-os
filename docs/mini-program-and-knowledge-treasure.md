@@ -19,9 +19,22 @@ research core in this repository.
    period, source link), a historical timeline with classic cases, a story or
    analogy a 10-year-old can follow, a quiz and a calculator. An interactive
    options payoff simulator shows expiry profit/loss.
-4. **News translator** — paste a news item or pick a headline; it is
-   translated, against the current macro background, into a plain-language
-   story plus a decision checklist.
+4. **News translator (auto-capture briefing)** — the translator captures the
+   day's market moves itself (A-shares, HK, US, global ETFs and research-pool
+   companies), then researches online: major investment banks, Chinese and
+   international quality media, and 30 top global investors grouped by school
+   (value, growth, macro, systematic). Recent public statements carry source
+   references; framework-based inference is labelled as inference and never
+   presented as a quote, and investors with no public statement are marked as
+   such. Each briefing synthesises why markets moved, the related factors
+   and transmission paths, historical analogues with their outcomes, and a
+   conditional decision framework that combines the owner's configured
+   capital, horizon, drawdown reference and risk limits with each research
+   company's situation. It ends in a self-question checklist for the owner to
+   decide whether to change a buying plan; it never issues buy/sell orders.
+   Briefings are captured on open when missing, on weekdays after the A-share
+   close, and on manual refresh; past briefings are archived. Manual
+   paste-a-news translation remains as a supplement.
 5. **Decision book** — holdings entry with allocation and stress tests,
    decision archive, parameters and risk limits confirmed by the owner.
 
