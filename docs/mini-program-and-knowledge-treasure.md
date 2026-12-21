@@ -34,7 +34,16 @@ research core in this repository.
    decide whether to change a buying plan; it never issues buy/sell orders.
    Briefings are captured on open when missing, on weekdays after the A-share
    close, and on manual refresh; past briefings are archived. Manual
-   paste-a-news translation remains as a supplement.
+   paste-a-news translation remains as a supplement. Below each briefing the
+   owner can ask follow-up questions by typing, by voice (speech-to-text,
+   confirmed before sending), or by photo (market screenshots, financial
+   statements, news images; previewable and removable, readable numbers only,
+   never guessed). Answers stay in context of the briefing, macro background,
+   the owner's configured capital and research-pool companies, verify online
+   with source links when needed, and follow the same structure: plain story
+   first, then direct answer, key points, relation to the owner's money,
+   do / do-not, unknowns and counter-arguments. Follow-up records including
+   photos are archived, can be read aloud, and can be deleted.
 5. **Decision book** — holdings entry with allocation and stress tests,
    decision archive, parameters and risk limits confirmed by the owner.
 
