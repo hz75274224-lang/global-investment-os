@@ -1,0 +1,17 @@
+# Research candidates only — inclusion is NOT a buy recommendation.
+# status: candidate -> researching -> watchlist -> decision_ready (human review)
+initial_focus:
+  - name: 隆基绿能
+    market: CN_A
+    status: candidate
+    reason: owner-specified initial research object
+  - name: 阳光电源
+    market: CN_A
+    status: candidate
+    reason: owner-specified initial research object
+targets:
+  quality_company_pool: 100
+  investor_profiles: 30
+  institution_strategies: 30
+markets: [CN_A, HK, US, GLOBAL]
+rule: AI-screened additions require owner confirmation.

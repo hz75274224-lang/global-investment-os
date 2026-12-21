@@ -1,33 +1,46 @@
-# Roadmap
+# 路线图
 
-This roadmap is directional. A milestone is complete only when its code, tests, and documentation are present in the repository.
+## Phase 0 — 立项与安全边界（已完成基础版）
 
-## V1 — Safe foundation
+- [x] 项目章程、七大中心架构、五问决策门
+- [x] 私人参数与公开代码分离规则
+- [x] 初始研究对象：隆基绿能、阳光电源（候选，非推荐）
 
-- [x] Publish project purpose, proposed architecture, roadmap, and data-safety guidance.
-- [x] Add conservative ignore rules for local configuration, datasets, and generated outputs.
-- [ ] Choose supported Python versions and establish packaging, formatting, and test conventions.
-- [ ] Define data provenance and normalized market-data schemas using synthetic fixtures.
+## Phase 1 — 可运行骨架（本次交付）
 
-## V1.1 — Research data
+- [x] Python 核心包：风险、组合、估值、期权、回测、溯源、决策检查
+- [x] SQLite schema 与初始化脚本
+- [x] 配置示例、官方来源清单、初始研究池
+- [x] 研究/决策/周报模板
+- [x] 单元测试与项目自检
+- [ ] 仓库改为 Private 后推送并验证访问
+- [ ] 用户确认单票/行业/市场/现金风控上限
 
-- [ ] Implement a small provider-adapter interface and explicit validation errors.
-- [ ] Select an initial data provider after reviewing API terms, reliability, and rate limits.
-- [ ] Add tests for timestamps, missing values, corporate actions, and reproducible transformations.
+验收：自检与测试通过；数据库可初始化；无密钥和私人资产数据进入 Git。
 
-## V1.2 — Research and simulation
+## Phase 2 — 数据与研究闭环
 
-- [ ] Compare Qlib, VectorBT, and Backtrader for a narrow, documented use case.
-- [ ] Approve exact dependency versions and licenses before integration.
-- [ ] Add reproducible simulations with fees, slippage, and bias checks.
+- [ ] 选定并审查 A股/港股/美股数据源（许可、稳定性、复权与退市处理）
+- [ ] 宏观指标库与官方来源自动抓取
+- [ ] 隆基绿能、阳光电源首批企业研究报告（五问框架）
+- [ ] 100 家企业候选池筛选标准与人工确认流程
+- [ ] 南向资金、ETF 份额与机构持仓跟踪
+- [ ] 组合导入模板（Excel/CSV）与日/周/月报生成
 
-## V1.3 — Risk reporting
+验收：每条数据可追溯到原始来源；报告能区分事实、预测、观点与推断。
 
-- [ ] Implement transparent portfolio exposure and drawdown reports.
-- [ ] Add configurable research guardrails and tests using synthetic portfolios.
-- [ ] Document limitations; require human review of results.
+## Phase 3 — 策略验证
 
-## Later / not in initial scope
+- [ ] 2010—2026 回测数据治理，重点 2020—2026
+- [ ] 因子与 ETF 轮动策略、样本外与滚动窗口测试
+- [ ] 期权链、IV Rank/Percentile 与模拟交易
+- [ ] 压力测试、VaR、再平衡规则（用户确认后启用）
 
-- Options-analysis integrations, after candidate and data-license review.
-- Any broker connectivity or order execution requires a separate explicit design and safety review; it is not part of the current roadmap.
+验收：策略有版本、假设、成本模型和失败条件；未通过验证不进入实盘讨论。
+
+## Phase 4 — 工作台
+
+- [ ] 可视化总控仪表盘
+- [ ] 定时更新与风险预警
+- [ ] AI 研究助手与多模型交叉验证
+- [ ] 决策复盘与研究结论命中率追踪

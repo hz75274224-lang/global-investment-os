@@ -1,0 +1,26 @@
+# Copy to config/local.yaml and fill in privately. Never commit local.yaml.
+# Null means "not yet decided by the owner" — the system must not invent it.
+owner:
+  base_currency: CNY
+  auxiliary_currencies: [USD, HKD]
+  investable_assets_cny_range: null
+  horizon_years: [5, 10]
+  drawdown_reference: 0.20   # risk reference only, not a maximum-loss promise
+
+markets: [CN_A, HK, US, GLOBAL_ETF]
+primary_channel: mainland_china_accounts
+methods:
+  core: value_investing
+  auxiliary: [macro_cycle, quantitative_research, event_driven]
+focus: [cash_flow, capital_return, valuation, margin_of_safety]
+derivatives:
+  options: research_and_simulation_first
+  auto_trade: false
+
+# To be confirmed by the owner before any limit is enforced.
+risk_limits:
+  single_stock_max_weight: null
+  single_sector_max_weight: null
+  single_market_max_weight: null
+  minimum_cash_weight: null
+  rebalance_rule: null

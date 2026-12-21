@@ -1,0 +1,24 @@
+# Preferred primary sources. Every record still needs its own URL, publication
+# date, data period, retrieval time, and claim type (fact/forecast/opinion/inference).
+macro:
+  us: [Federal Reserve, U.S. Treasury, BEA, BLS]
+  china: [中国人民银行, 国家统计局, 财政部, 证监会, 上海证券交易所, 深圳证券交易所, 香港交易所]
+  global: [ECB, Bank of Japan, IMF, World Bank, BIS]
+company:
+  - 公司年报与交易所公告
+  - SEC EDGAR (US filings)
+  - HKEXnews (Hong Kong filings)
+  - 巨潮资讯 / 交易所披露 (A-share filings)
+market:
+  - 交易所行情与港股通披露
+  - ETF 发行人官方份额与持仓披露
+secondary_media:
+  - Bloomberg
+  - Wall Street Journal
+  - The Economist
+  - 联合早报
+  - 国内权威财经媒体与券商研究报告
+notes:
+  - 南向资金必须区分成交净买入、持仓变化与 ETF 份额变化。
+  - 北向资金遵循交易所最新披露制度，不使用已停止的实时口径。
+  - 二手媒体不能替代原始披露；关键数字回溯一手来源。

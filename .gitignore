@@ -1,39 +1,42 @@
-# Secrets and machine-specific configuration
+# Secrets and personal configuration
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 secrets/
-config/local.*
+config/local.yaml
+config/local.yml
+config/local.json
 
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
-build/
-dist/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Local market data, personal records, and generated research outputs
-data/
-datasets/
+# Personal / licensed data and generated outputs
 private/
-outputs/
-artifacts/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+reports/generated/*
+!reports/generated/.gitkeep
 *.sqlite
 *.sqlite3
 *.db
 *.log
 
-# Editor and operating-system files
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors / OS
 .idea/
 .vscode/
 .DS_Store

@@ -1,45 +1,38 @@
-# Architecture (planned)
-
-This document describes intended boundaries; it is not a claim that the components have been implemented.
-
-## Layers
-
-1. **Data adapters** — provider-specific ingestion (initial candidates include AKShare). Keep provider APIs and credentials out of strategy code.
-2. **Validation and normalization** — validate schemas, timestamps, units, missing values, corporate actions, and provenance before data is used.
-3. **Research** — isolated experiments and signal definitions. Record parameters, code revision, data range, and assumptions.
-4. **Simulation** — backtest integrations (candidates include Qlib, VectorBT, and Backtrader) behind narrow interfaces so that engine-specific behavior is explicit.
-5. **Risk and reporting** — calculate exposure, drawdown, concentration, and scenario metrics; surface assumptions and warnings in reports.
-6. **Human review** — reports are informational. The initial system will not submit broker orders or execute live strategies.
-
-## Data flow and boundaries
+# 系统架构
 
 ```text
-Provider -> adapter -> validated dataset -> experiment -> simulator
-                                                   -> risk report -> human
+官方披露 / 授权数据 / 人工录入
+            |
+            v
+来源溯源与校验 -> SQLite / DuckDB -> 七大研究中心
+                                      |
+              +-----------------------+-----------------------+
+              |                       |                       |
+          企业与估值               组合与风险             量化与期权
+              +-----------------------+-----------------------+
+                                      |
+                         五问决策门 -> 用户人工确认
+                                      |
+                         决策记录 -> 复盘与审计
 ```
 
-- Store raw and derived datasets outside version control by default. Track source, retrieval time, license/terms, adjustments, and transformations in metadata.
-- Do not silently substitute stale, missing, or invalid data. Fail the affected run with an actionable error.
-- Separate reproducible code and synthetic fixtures from licensed or personally identifying data.
-- Keep any future options-analysis component independent until its data requirements, assumptions, and licensing are reviewed.
+## 七大中心
 
-## Proposed repository layout
+1. **总控中心**：资产总览、配置、现金、汇率敞口、回撤、预警、事件、任务、决策记录；日/周/月报。
+2. **宏观与政策**：美联储与美国通胀就业、中国货币财政与产业政策、欧日、贸易能源商品、流动性与信用周期。
+3. **企业研究**：100 家优质企业池；商业模式、护城河、三张表、ROE/ROIC、FCF、资本配置、DCF 与倍数分位。
+4. **投资者与基金**：30 位投资者与 30 种机构策略；哲学、标准、仓位、风控、成功与失败案例、知识图谱。
+5. **市场与估值**：指数/个股/ETF 估值、成交、波动、市场宽度、风险溢价、情绪、ETF 申赎、港股通南向资金。
+6. **组合与风险**：多账户多币种、成本与收益、股息利息、基准、集中度、流动性、汇率、VaR 与压力测试。
+7. **策略实验室**：价值/质量/动量/低波/股息/反转等因子、轮动、风险平价；期权 Greeks、IV 与策略模拟。
 
-```text
-src/global_investment_os/
-  data/          # provider adapters and validation
-  research/      # reusable experiment interfaces
-  backtesting/   # engine adapters and simulation orchestration
-  risk/          # metrics, limits, and reporting
-tests/
-docs/
-```
+## 技术分期
 
-The layout is a proposal, not an implemented package structure. New modules should have focused interfaces, tests with synthetic data, and documented data/licensing assumptions.
+- Phase 1：Excel 人工录入接口、Python、SQLite、DuckDB（分析层）、GitHub、Markdown、Jupyter。
+- Phase 2：自动更新、定时任务、可视化仪表盘、回测、多市场数据库、日报周报。
+- Phase 3：AI 研究助手、多模型交叉验证、自动工作流、风险预警、结论追踪。
 
-## Non-goals for the initial version
+## 数据边界
 
-- Brokerage connectivity, order execution, or unattended live trading.
-- Bundling copied third-party repositories.
-- Publishing private portfolios, credentials, or non-redistributable market data.
-- Presenting simulated performance as a prediction or recommendation.
+原始私人数据、账户、持仓和授权行情不进入公开仓库。即使仓库改为私有，
+密钥也永不提交；私人参数只放本地忽略配置。

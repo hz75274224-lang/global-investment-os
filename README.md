@@ -1,44 +1,72 @@
-# Global Investment OS
+# 真真 · Global Investment OS
 
-Global Investment OS is a planned, modular research and portfolio-risk workbench. It aims to connect market-data adapters, reproducible research, backtesting, and risk controls without copying or bundling third-party projects.
+全球个人投资研究与决策操作系统（GIOS）：一套长期运行、数据驱动、可审计的
+个人投资研究工作台。
 
-> **Status:** documentation-first prototype. No production trading system or validated investment strategy is included. This project is for research and educational purposes, not investment advice. Do not connect real brokerage credentials or use it for unattended live trading.
+核心理念：**先研究企业，再判断价格；先理解风险，再考虑收益；先验证策略，
+再投入资金。**
 
-## Goals
+> 本项目只提供研究、分析和决策辅助，不构成投资建议，不自动交易，也不把
+> 未经验证的结论包装成确定性信号。研究候选池不是买入清单。
 
-- Keep data acquisition, research, simulation, and risk review as separate components.
-- Make data provenance, assumptions, and experiment results reproducible.
-- Use mature open-source tools through reviewed dependencies and documented adapters.
-- Keep personal, account, and licensed market data out of the public repository.
+## 系统要回答的五个问题
 
-## Planned architecture
+1. 买什么？
+2. 为什么买？
+3. 什么价格值得买？
+4. 买多少？
+5. 什么情况下卖出或停止投资？
 
-```text
-External data providers
-        |
-        v
-Data adapters -> validation / normalization -> local research datasets
-                                               |
-                                               v
-Research notebooks / signals -> backtest engine -> risk checks / reports
-                                                       |
-                                                       v
-                                         human review (no live orders)
+任何进入决策记录的候选标的，都必须逐项回答，并附来源、日期、假设和反方证据。
+
+## 七大中心
+
+| 中心 | 职责 | 当前状态 |
+|---|---|---|
+| 总控中心 | 资产总览、配置、风险预警、报告与决策记录 | 架构与模板 |
+| 宏观与政策 | 官方数据、政策事件、事实/预测/观点分离 | 来源清单与数据模型 |
+| 企业研究 | 商业模式、护城河、三张表、估值与安全边际 | 估值工具与模板 |
+| 投资者与基金 | 哲学、标准、案例与失败案例 | 研究模板 |
+| 市场与估值 | A股、港股、美股、ETF、利率、商品、外汇、南向资金 | 数据模型 |
+| 组合与风险 | 多币种组合、集中度、回撤、压力测试 | 核心计算已实现 |
+| 策略实验室 | 量化回测与期权研究 | 基础回测与 Black-Scholes 已实现 |
+
+## Phase 1 已实现
+
+- 无第三方依赖的 Python 核心包（`src/gios/`）。
+- 组合多币种折算、权重、市场/行业敞口和用户自设上限检查。
+- 收益、波动、最大回撤、Sharpe、Sortino、Calmar、集中度和压力测试。
+- 企业利润率、ROE、ROIC、自由现金流、估值倍数、历史分位和 DCF 敏感性。
+- Black-Scholes 定价、Greeks、内在/时间价值和到期收益结构。
+- 信号滞后一期、计入交易成本与滑点的基础回测框架。
+- 来源溯源模型：发布日期、数据期间、原始链接、抓取时间和主张类型。
+- SQLite 数据底座 schema、初始化脚本和项目自检脚本。
+- 企业、投资者、宏观、决策和周报模板。
+
+## 快速开始
+
+```bash
+python3 scripts/check_project.py
+python3 scripts/init_db.py --path data/processed/gios.sqlite3
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-See [docs/architecture.md](docs/architecture.md) for boundaries and data flow, [docs/roadmap.md](docs/roadmap.md) for planned milestones, and [docs/opensource-review.md](docs/opensource-review.md) for candidate dependencies and license checks.
+个人参数请复制 `config/settings.example.yaml` 为 `config/local.yaml` 后填写。
+`config/local.yaml` 已被 `.gitignore` 排除，不得提交真实资产、持仓、账户或密钥。
 
-## Repository status
+## 目录
 
-The initial repository contains design and safety documentation only. Integration candidates include AKShare, Qlib, VectorBT, Backtrader, and options-analysis libraries; no third-party source code is vendored. Candidates must pass license, maintenance, data-source, and security review before adoption.
+```text
+config/       示例配置、官方来源、初始研究池
+database/     SQLite schema
+docs/         章程、架构、路线图、数据治理、风控与研究流程
+notebooks/    探索性研究（结论须沉淀回代码与报告）
+reports/      模板与生成报告
+scripts/      初始化与自检
+src/gios/     核心计算包
+templates/    研究与决策模板
+tests/        单元测试
+```
 
-## Safe handling
-
-- Never commit API keys, `.env` files, broker credentials, account statements, personal holdings, or private trade history.
-- Treat market-data terms and redistribution rights separately from software licenses.
-- Use synthetic or explicitly redistributable sample data in issues, tests, and documentation.
-- Review [SECURITY.md](SECURITY.md) and [.gitignore](.gitignore) before adding data or configuration.
-
-## Disclaimer
-
-This software is provided “as is” for research and educational use. It does not provide financial, legal, or tax advice, and it makes no representation that data, analyses, or simulated results are accurate or predictive. Backtests can be affected by look-ahead bias, survivorship bias, fees, liquidity, slippage, and data-quality problems. Users are responsible for independent validation and compliance with applicable laws and provider terms.
+详见 [项目章程](docs/project-charter.md)、[架构](docs/architecture.md) 和
+[路线图](docs/roadmap.md)。

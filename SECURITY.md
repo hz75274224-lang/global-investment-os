@@ -1,24 +1,17 @@
 # Security and data safety
 
-## Reporting a vulnerability
+This is a private personal research project.
 
-Please report security vulnerabilities privately through GitHub's **Report a vulnerability** option in the repository's Security tab, if available. Do not include exploit details, credentials, or personal data in public issues. This project is documentation-first and currently has no published security response SLA.
+Never commit API keys, passwords, broker credentials, account statements,
+identity documents, real holdings, private trade history, or licensed market
+data whose terms do not permit redistribution.
 
-## Public-repository data rules
-
-Never commit or paste into issues, pull requests, or logs:
-
-- API tokens, passwords, private keys, `.env` files, or broker credentials.
-- Account statements, identity information, private holdings, or personal trade history.
-- Market data or derived datasets unless their terms explicitly permit the intended public use.
-- Logs, notebook outputs, or screenshots that reveal any of the above.
-
-Use synthetic or explicitly redistributable data in examples and tests. Store private data outside the repository and restrict local access. `.gitignore` is a safeguard, not a security boundary: inspect staged files and diffs before every push.
-
-If a secret is exposed, revoke or rotate it immediately. Removing it in a later commit does not invalidate copies in repository history, forks, caches, or logs.
-
-## Dependency and execution safety
-
-- Review dependency source, exact version, license, and security advisories before adding it.
-- Do not run downloaded strategies or notebooks against real credentials or accounts.
-- Treat backtests and research outputs as untrusted until independently validated.
+- Keep personal parameters in `config/local.yaml` (ignored by Git).
+- Keep raw and processed personal data under ignored data directories.
+- Use synthetic or explicitly redistributable data in tests and examples.
+- Inspect the staged diff before every push; `.gitignore` is not a security boundary.
+- If a secret is exposed, revoke or rotate it immediately. Deleting it in a later
+  commit does not remove copies from history, forks, caches, or logs.
+- Review every dependency's license, maintenance status, data terms, and security
+  advisories before adoption.
+- Do not connect brokerage credentials or enable unattended live trading.
