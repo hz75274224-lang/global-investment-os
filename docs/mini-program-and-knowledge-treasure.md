@@ -78,3 +78,24 @@ research core in this repository.
 - Phase 4: portfolio and risk management.
 - Phase 5: quant and options lab with out-of-sample backtests.
 - Phase 6: automation, reports, alerts, AI-assisted research workflow.
+
+## Multidisciplinary lenses, options entry, watchlist import (2026-12-21)
+
+- Each briefing adds "same event, different glasses": economics, psychology,
+  political science, physics, biology and metaphysics. Every lens gives a
+  positive reading, a negative reading, market impact and one verification
+  signal. The metaphysics lens is labelled a cultural-cycle metaphor, not a
+  scientific forecast and not a decision basis. Media checks include Reuters
+  alongside Bloomberg, WSJ and named investors such as Buffett, with sources.
+- A cross-market impact map lists A-shares, HK, US, US Treasuries, gold, FX,
+  commodities and global ETFs with direction and transmission channel.
+- The command center links directly to the options classroom and options
+  simulator; the knowledge page has an options section (6 lessons plus
+  simulator). The simulator can use real underlying prices (research-pool
+  names, CSI 300 ETF, SPY); option premiums are illustrative and labelled.
+  It is not a live options-chain paper-trading account.
+- Watchlist/sector screenshots upload at the top of the research-pool page
+  (also linked from command center). Recognised names, tickers and sectors
+  are listed for owner confirmation (tickers editable) before anything joins
+  the research pool; sectors can become research tasks. Screenshots stay in
+  the owner's workbench and never enter this repository.
